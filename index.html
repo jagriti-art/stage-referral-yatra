@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage OTT - Referral Yatra</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Status Bar (mock) -->
+        <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="status-icons">
+                <span>&#9679;&#9679;&#9679;&#9679;</span>
+                <span>&#8226;</span>
+                <span>&#128267;</span>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <button class="back-btn">&larr;</button>
+            <h1 class="page-title">Your Referral Yatra</h1>
+        </header>
+
+        <!-- Progress Journey -->
+        <section class="journey-section">
+            <div class="journey-progress">
+                <div class="journey-line">
+                    <div class="journey-line-fill" id="journeyFill"></div>
+                </div>
+                <div class="journey-milestones">
+                    <div class="milestone-point" data-milestone="1">
+                        <div class="milestone-dot" id="dot1">1</div>
+                        <div class="milestone-text">First<br>Referral</div>
+                    </div>
+                    <div class="milestone-point" data-milestone="2">
+                        <div class="milestone-dot" id="dot2">2</div>
+                        <div class="milestone-text">Bronze<br>Status</div>
+                    </div>
+                    <div class="milestone-point" data-milestone="3">
+                        <div class="milestone-dot" id="dot3">3</div>
+                        <div class="milestone-text">Silver<br>Status</div>
+                    </div>
+                    <div class="milestone-point" data-milestone="4">
+                        <div class="milestone-dot" id="dot4">4</div>
+                        <div class="milestone-text">Gold<br>Status</div>
+                    </div>
+                    <div class="milestone-point" data-milestone="5">
+                        <div class="milestone-dot final" id="dot5">
+                            <span class="crown">&#128081;</span>
+                        </div>
+                        <div class="milestone-text">Randeep<br>Thanks You!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Recommendation -->
+        <section class="recommendation-section">
+            <div class="section-header">
+                <div class="number-badge" id="referralBadge">0</div>
+                <span class="section-title">Your Referrals</span>
+            </div>
+
+            <!-- Reward Card -->
+            <div class="reward-card">
+                <div class="reward-icon">&#127873;</div>
+                <div class="reward-content">
+                    <div class="reward-title">Refer <span id="remainingCount">5</span> friends</div>
+                    <div class="reward-subtitle">Get a personalised note from <strong>Randeep Hooda</strong></div>
+                </div>
+                <button class="share-btn-small" onclick="copyLink()">Share</button>
+            </div>
+
+            <!-- See More Suggestions -->
+            <button class="suggestions-btn" onclick="shareWhatsApp()">
+                <div class="avatar-stack">
+                    <div class="mini-avatar" style="background: #f39c12;">V</div>
+                    <div class="mini-avatar" style="background: #e74c3c;">A</div>
+                    <div class="mini-avatar" style="background: #3498db;">S</div>
+                </div>
+                <span>Share on WhatsApp</span>
+            </button>
+        </section>
+
+        <!-- Medal Progress Section -->
+        <section class="medals-section">
+            <div class="medals-header">
+                <span class="lock-icon">&#128274;</span>
+                <span>Refer & unlock rewards</span>
+            </div>
+
+            <div class="medals-scroll">
+                <div class="medal-card unlocked starter" id="medal0">
+                    <div class="medal-icon">&#127941;</div>
+                    <div class="medal-label">Started</div>
+                    <div class="medal-sub">your journey</div>
+                </div>
+                <div class="medal-card locked bronze" id="medal1">
+                    <div class="medal-icon">&#129353;</div>
+                    <div class="medal-label">Bronze</div>
+                    <div class="medal-sub">1 referral</div>
+                </div>
+                <div class="medal-card locked silver" id="medal2">
+                    <div class="medal-icon">&#129352;</div>
+                    <div class="medal-label">Silver</div>
+                    <div class="medal-sub">2 referrals</div>
+                </div>
+                <div class="medal-card locked gold" id="medal3">
+                    <div class="medal-icon">&#129351;</div>
+                    <div class="medal-label">Gold</div>
+                    <div class="medal-sub">3 referrals</div>
+                </div>
+                <div class="medal-card locked platinum" id="medal4">
+                    <div class="medal-icon">&#128142;</div>
+                    <div class="medal-label">Diamond</div>
+                    <div class="medal-sub">4 referrals</div>
+                </div>
+                <div class="medal-card locked legend" id="medal5">
+                    <div class="medal-icon">&#128140;</div>
+                    <div class="medal-label">Legend</div>
+                    <div class="medal-sub">Randeep Note!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tagline -->
+        <section class="tagline-section">
+            <h2 class="tagline">Refer. Share. <span class="highlight">Win.</span></h2>
+            <p class="tagline-sub">Stage family ka hissa bano &#127775;</p>
+        </section>
+
+        <!-- Demo Controls -->
+        <section class="demo-controls">
+            <div class="demo-header">Demo Controls</div>
+            <div class="demo-buttons">
+                <button class="demo-btn" onclick="addReferral()">+ Add 1 Referral</button>
+                <button class="demo-btn highlight" onclick="triggerMilestone()">&#127916; Trigger 5th Referral!</button>
+                <button class="demo-btn reset" onclick="resetDemo()">&#128260; Reset Demo</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Randeep Hooda Thank You Popup -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-container">
+            <div class="confetti" id="confetti"></div>
+
+            <div class="popup-content">
+                <button class="close-btn" onclick="closePopup()">&times;</button>
+
+                <div class="celebration-header">
+                    <div class="sparkles">&#10024;</div>
+                    <h2>CONGRATULATIONS!</h2>
+                    <div class="sparkles">&#10024;</div>
+                </div>
+
+                <p class="achievement-text">You've completed <span class="highlight-number">5 Referrals!</span></p>
+
+                <div class="message-card">
+                    <div class="message-banner">
+                        <span class="star-icon">&#9733;</span> Personalised note from Stage Ambassador
+                    </div>
+                    <div class="celebrity-image-square">
+                        <img src="images/randeep.png"
+                             alt="Randeep Hooda">
+                        <div class="celebrity-name-overlay">
+                            <span class="stage-tag">STAGE AMBASSADOR</span>
+                            <span class="celeb-name">Randeep Hooda</span>
+                        </div>
+                    </div>
+                    <div class="message-text-box">
+                        <p id="messageText">"Namaste Rohit! Main Randeep Hooda bol raha hoon, Stage ki taraf se. Bhai, tumne kamaal kar diya! 5 logon ko Stage se joda - yeh asli dosti hai! Sonipat ke sabse bade Stage ambassador ho tum. Stage family mein tum legend ho. Dhanyavaad!"</p>
+                    </div>
+                </div>
+
+                <div class="badge-earned">
+                    <div class="badge">
+                        <span class="badge-icon">&#127942;</span>
+                        <span class="badge-text">STAGE LEGEND</span>
+                    </div>
+                    <p>You've earned the Stage Legend badge!</p>
+                </div>
+
+                <div class="share-reward">
+                    <p>Share your achievement:</p>
+                    <div class="share-buttons">
+                        <button class="share-btn whatsapp" onclick="shareAchievement('whatsapp')">
+                            &#128241; WhatsApp
+                        </button>
+                        <button class="share-btn instagram" onclick="shareAchievement('instagram')">
+                            &#128248; Instagram
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

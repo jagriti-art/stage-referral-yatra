@@ -1,0 +1,918 @@
+/* ============================================ */
+/* STAGE OTT - Referral Yatra Styles */
+/* Matching Stage App Design */
+/* ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #000;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.app-container {
+    max-width: 430px;
+    margin: 0 auto;
+    background: #000;
+    min-height: 100vh;
+    padding-bottom: 30px;
+}
+
+/* Status Bar */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-icons {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 20px 20px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.page-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Journey Progress Section */
+.journey-section {
+    padding: 25px 20px 35px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #000 100%);
+    border-radius: 0 0 24px 24px;
+}
+
+.journey-progress {
+    position: relative;
+    padding: 0 10px;
+}
+
+.journey-line {
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    right: 40px;
+    height: 3px;
+    background: #2a2a2a;
+    border-radius: 3px;
+}
+
+.journey-line-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #DC3522, #f4d03f);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px rgba(220, 53, 34, 0.5);
+}
+
+.journey-milestones {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.milestone-point {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.milestone-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    border: 3px solid #333;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #555;
+}
+
+.milestone-dot.achieved {
+    background: linear-gradient(135deg, #DC3522, #e74c3c);
+    border-color: #DC3522;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(220, 53, 34, 0.4);
+}
+
+.milestone-dot.final {
+    width: 48px;
+    height: 48px;
+    background: #1a1a1a;
+    border: 3px solid #8B4513;
+}
+
+.milestone-dot.final.achieved {
+    background: linear-gradient(135deg, #f4d03f, #c9a227);
+    border-color: #f4d03f;
+    box-shadow: 0 0 20px rgba(244, 208, 63, 0.5);
+}
+
+.milestone-dot .crown {
+    font-size: 20px;
+    opacity: 0.4;
+}
+
+.milestone-dot.achieved .crown {
+    opacity: 1;
+}
+
+.milestone-text {
+    font-size: 10px;
+    color: #666;
+    text-align: center;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.milestone-point.achieved .milestone-text {
+    color: #fff;
+}
+
+/* Theme Section */
+.theme-section {
+    padding: 20px;
+}
+
+.theme-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.check-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: transparent;
+}
+
+.check-circle.active {
+    background: #4a7c59;
+    border-color: #4a7c59;
+    color: #fff;
+}
+
+.theme-label {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.dropdown-arrow {
+    font-size: 20px;
+    color: #888;
+}
+
+.divider {
+    height: 1px;
+    background: #222;
+    margin: 0 20px;
+}
+
+/* Recommendation Section */
+.recommendation-section {
+    padding: 20px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.number-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Reward Card */
+.reward-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 15px;
+}
+
+.reward-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+}
+
+.reward-content {
+    flex: 1;
+}
+
+.reward-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.reward-title span {
+    color: #DC3522;
+}
+
+.reward-subtitle {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.4;
+}
+
+.reward-subtitle strong {
+    color: #f4d03f;
+}
+
+.share-btn-small {
+    background: #DC3522;
+    border: none;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.share-btn-small:hover {
+    background: #e74c3c;
+    transform: scale(1.02);
+}
+
+/* Suggestions Button */
+.suggestions-btn {
+    width: 100%;
+    background: #1a1a1a;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.suggestions-btn:hover {
+    background: #252525;
+}
+
+.avatar-stack {
+    display: flex;
+}
+
+.mini-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    border: 2px solid #1a1a1a;
+    margin-left: -8px;
+}
+
+.mini-avatar:first-child {
+    margin-left: 0;
+}
+
+.suggestions-btn span {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Medals Section */
+.medals-section {
+    padding: 25px 20px;
+}
+
+.medals-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+.lock-icon {
+    font-size: 16px;
+}
+
+.medals-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+
+.medals-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.medal-card {
+    min-width: 90px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 15px 12px;
+    text-align: center;
+    border: 2px solid #333;
+    transition: all 0.3s ease;
+}
+
+.medal-card.locked {
+    opacity: 0.5;
+}
+
+.medal-card.locked .medal-icon {
+    filter: grayscale(100%);
+    opacity: 0.4;
+}
+
+.medal-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Starter Medal */
+.medal-card.starter {
+    background: linear-gradient(135deg, #2a3a2a 0%, #1a251a 100%);
+    border-color: #4a7c59;
+}
+.medal-card.starter.unlocked .medal-icon { filter: none; opacity: 1; }
+
+/* Bronze Medal */
+.medal-card.bronze {
+    background: linear-gradient(135deg, #3d2a1a 0%, #2a1d12 100%);
+    border-color: #333;
+}
+.medal-card.bronze.unlocked {
+    border-color: #cd7f32;
+    box-shadow: 0 0 15px rgba(205, 127, 50, 0.3);
+}
+.medal-card.bronze.unlocked .medal-icon { filter: none; opacity: 1; }
+
+/* Silver Medal */
+.medal-card.silver {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    border-color: #333;
+}
+.medal-card.silver.unlocked {
+    border-color: #c0c0c0;
+    box-shadow: 0 0 15px rgba(192, 192, 192, 0.3);
+}
+.medal-card.silver.unlocked .medal-icon { filter: none; opacity: 1; }
+
+/* Gold Medal */
+.medal-card.gold {
+    background: linear-gradient(135deg, #3d3520 0%, #2a2415 100%);
+    border-color: #333;
+}
+.medal-card.gold.unlocked {
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+.medal-card.gold.unlocked .medal-icon { filter: none; opacity: 1; }
+
+/* Diamond/Platinum Medal */
+.medal-card.platinum {
+    background: linear-gradient(135deg, #1a2a3a 0%, #0d1520 100%);
+    border-color: #333;
+}
+.medal-card.platinum.unlocked {
+    border-color: #b9f2ff;
+    box-shadow: 0 0 20px rgba(185, 242, 255, 0.4);
+}
+.medal-card.platinum.unlocked .medal-icon { filter: none; opacity: 1; }
+
+/* Legend Medal */
+.medal-card.legend {
+    background: linear-gradient(135deg, #3a1a1a 0%, #250d0d 100%);
+    border-color: #333;
+}
+.medal-card.legend.unlocked {
+    border-color: #DC3522;
+    box-shadow: 0 0 25px rgba(220, 53, 34, 0.5);
+    animation: legendGlow 2s ease-in-out infinite;
+}
+.medal-card.legend.unlocked .medal-icon { filter: none; opacity: 1; }
+
+@keyframes legendGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(220, 53, 34, 0.4); }
+    50% { box-shadow: 0 0 30px rgba(244, 208, 63, 0.6); }
+}
+
+.medal-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.medal-sub {
+    font-size: 9px;
+    color: #777;
+}
+
+/* Tagline Section */
+.tagline-section {
+    padding: 30px 20px;
+    text-align: left;
+}
+
+.tagline {
+    font-size: 32px;
+    font-weight: 300;
+    color: #555;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.tagline .highlight {
+    color: #DC3522;
+    font-weight: 400;
+}
+
+.tagline-sub {
+    font-size: 14px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Demo Controls */
+.demo-controls {
+    margin: 20px;
+    padding: 20px;
+    background: rgba(220, 53, 34, 0.1);
+    border-radius: 15px;
+    border: 1px dashed rgba(220, 53, 34, 0.3);
+}
+
+.demo-header {
+    font-size: 12px;
+    color: #DC3522;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.demo-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.demo-btn {
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.demo-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.demo-btn.highlight {
+    background: linear-gradient(90deg, #DC3522, #e74c3c);
+}
+
+.demo-btn.reset {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ============================================ */
+/* POPUP STYLES - Stage App Design */
+/* ============================================ */
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-overlay.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.popup-container {
+    background: #000;
+    border-radius: 20px;
+    width: 70%;
+    max-width: 320px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    border: 1px solid #2a2a2a;
+    animation: popIn 0.4s ease;
+}
+
+.popup-container::-webkit-scrollbar {
+    display: none;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8) translateY(20px);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.popup-content {
+    padding: 20px 16px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: #888;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.2s;
+}
+
+.close-btn:hover {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+.celebration-header {
+    text-align: center;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.celebration-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.sparkles {
+    font-size: 18px;
+    animation: sparkle 1.5s ease infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+.achievement-text {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 16px;
+    color: #aaa;
+}
+
+.highlight-number {
+    color: #4a7c59;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Message Card - Stage App Style */
+.message-card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.message-banner {
+    background: linear-gradient(90deg, #8B4513, #A0522D);
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.message-banner .star-icon {
+    color: #f4d03f;
+}
+
+.celebrity-image-square {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.celebrity-image-square img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.celebrity-name-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.95));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stage-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 8px;
+    letter-spacing: 0.5px;
+    width: fit-content;
+}
+
+.celeb-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #DC3522;
+}
+
+.message-text-box {
+    padding: 12px;
+    border-left: 2px solid #4a7c59;
+    margin: 10px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 0 8px 8px 0;
+}
+
+.message-text-box p {
+    font-size: 11px;
+    line-height: 1.5;
+    font-style: italic;
+    color: #aaa;
+}
+
+/* Message Bubble */
+.message-bubble {
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 15px;
+    border-left: 3px solid #DC3522;
+}
+
+.message-bubble p {
+    font-size: 13px;
+    line-height: 1.6;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* Badge */
+.badge-earned {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #4a7c59, #3d6b4a);
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+}
+
+.badge-icon {
+    font-size: 16px;
+}
+
+.badge-text {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.badge-earned > p {
+    font-size: 10px;
+    color: #666;
+}
+
+/* Share Reward */
+.share-reward {
+    text-align: center;
+}
+
+.share-reward > p {
+    font-size: 10px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.share-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.share-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s;
+    font-size: 11px;
+}
+
+.share-btn:hover {
+    transform: scale(1.02);
+}
+
+.share-btn.whatsapp {
+    background: #25D366;
+    color: #fff;
+}
+
+.share-btn.instagram {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743);
+    color: #fff;
+}
+
+/* Confetti Effect */
+.confetti {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #DC3522;
+    animation: confetti-fall 3s ease forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 2px;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+    .page-title {
+        font-size: 18px;
+    }
+
+    .milestone-text {
+        font-size: 10px;
+    }
+
+    .tagline {
+        font-size: 28px;
+    }
+
+    .demo-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .demo-btn.highlight,
+    .demo-btn.reset {
+        grid-column: span 1;
+    }
+}
